@@ -1,0 +1,18 @@
+type P = { className?: string };
+const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", viewBox: "0 0 24 24", "aria-hidden": true } as const;
+export const CartIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6" /><circle cx="9" cy="20" r="1.2" /><circle cx="17" cy="20" r="1.2" /></svg>;
+export const MenuIcon = ({ className = "h-6 w-6" }: P) => <svg {...base} className={className}><path d="M4 7h16M4 12h16M4 17h16" /></svg>;
+export const CloseIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><path d="M6 6l12 12M18 6L6 18" /></svg>;
+export const SearchIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>;
+export const PlusIcon = ({ className = "h-4 w-4" }: P) => <svg {...base} className={className}><path d="M12 5v14M5 12h14" /></svg>;
+export const MinusIcon = ({ className = "h-4 w-4" }: P) => <svg {...base} className={className}><path d="M5 12h14" /></svg>;
+export const TrashIcon = ({ className = "h-4 w-4" }: P) => <svg {...base} className={className}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>;
+export const TruckIcon = ({ className = "h-6 w-6" }: P) => <svg {...base} className={className}><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7" /><circle cx="6" cy="18" r="1.7" /><circle cx="17" cy="18" r="1.7" /></svg>;
+export const LeafIcon = ({ className = "h-6 w-6" }: P) => <svg {...base} className={className}><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19c3-5 6-8 10-10" /></svg>;
+export const GiftIcon = ({ className = "h-6 w-6" }: P) => <svg {...base} className={className}><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-2 0-4-1-4-3s3-2 4 3c1-5 4-5 4-3s-2 3-4 3z" /></svg>;
+export const PhoneIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>;
+export const PinIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>;
+export const ClockIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
+export const CheckIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><path d="M5 13l4 4L19 7" /></svg>;
+export const UserIcon = ({ className = "h-5 w-5" }: P) => <svg {...base} className={className}><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>;
+export const StarIcon = ({ className = "h-4 w-4" }: P) => <svg {...base} className={className} fill="currentColor" stroke="none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></svg>;

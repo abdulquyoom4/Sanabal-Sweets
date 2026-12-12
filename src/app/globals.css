@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fffaf0;      /* flour / page */
+  --color-cream-2: #f7ecd6;    /* crust / soft panels */
+  --color-ink: #2a2a22;
+  --color-muted: #6b6a5b;
+  --color-forest: #1f3d2c;     /* deep pistachio-green for headings */
+  --color-green: #3f7a56;      /* primary sage green */
+  --color-green-2: #5d9b74;
+  --color-mint: #e4f0df;       /* soft mint tint */
+  --color-gold: #d99a3d;       /* caramel */
+  --color-gold-2: #f3c873;     /* butter */
+  --color-pink: #fbe3e3;       /* strawberry frosting */
+  --color-line: #eadfc4;
+  --color-rose: #c8455a;       /* strawberry */
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; border-radius: 6px; }
+::selection { background: var(--color-gold-2); color: var(--color-forest); }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer; }
+@utility btn-primary { @apply btn bg-green text-white hover:bg-forest shadow-sm; }
+@utility btn-gold { @apply btn bg-gold text-forest hover:bg-gold-2 shadow-sm; }
+@utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-green hover:text-green; }
+@utility btn-danger { @apply btn bg-white border border-rose/30 text-rose hover:bg-rose hover:text-white; }
+@utility input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/60 transition focus:border-green focus:outline-none focus:ring-4 focus:ring-green/10; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+@utility card { @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(11,43,23,.04)]; }
+@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.9); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg) } 50% { transform: translateY(-10px) rotate(1deg) } }
+.anim-rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.anim-pop { animation: pop .25s ease-out both; }
+.anim-float { animation: float 7s ease-in-out infinite; }
+.pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(63,122,86,.22) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+/* striped bakery awning with scalloped edge */
+.awning {
+  height: 20px;
+  background: repeating-linear-gradient(90deg, var(--color-green) 0 40px, #fff 40px 80px);
+  -webkit-mask: radial-gradient(circle 20px at 20px 0, #000 98%, transparent) 0 0 / 40px 100% repeat-x;
+  mask: radial-gradient(circle 20px at 20px 0, #000 98%, transparent) 0 0 / 40px 100% repeat-x;
+  filter: drop-shadow(0 3px 2px rgba(31,61,44,.18));
+}
+.scallop-top {
+  height: 18px;
+  background: radial-gradient(circle 18px at 18px 18px, transparent 17px, var(--scallop, #fffaf0) 18px) 0 0 / 36px 18px repeat-x;
+}
+.sprinkles {
+  background-image:
+    radial-gradient(circle, var(--color-rose) 2px, transparent 3px),
+    radial-gradient(circle, var(--color-gold) 2px, transparent 3px),
+    radial-gradient(circle, var(--color-green-2) 2px, transparent 3px);
+  background-size: 90px 90px, 130px 130px, 70px 70px;
+  background-position: 10px 20px, 50px 70px, 30px 40px;
+  opacity: .35;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
